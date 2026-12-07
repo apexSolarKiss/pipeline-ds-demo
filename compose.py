@@ -54,10 +54,18 @@ def page_head(head, path, shell):
         f'<meta name="description" content="{description}">',
         '<meta name="robots" content="noindex">',
         f'<link rel="canonical" href="{canonical}">',
-        f'<link rel="icon" type="image/png" sizes="32x32" href="{ASSETS}/icon-32.png">',
-        f'<link rel="icon" type="image/png" sizes="64x64" href="{ASSETS}/icon-64.png">',
-        f'<link rel="apple-touch-icon" href="{ASSETS}/apple-touch-icon.png">',
     ]
+    for size in (16, 32, 64):
+        # The unconditional PNG is the fallback when the dark query does not match.
+        lines.extend([
+            f'<link rel="icon" type="image/png" sizes="{size}x{size}" href="{ASSETS}/icon-{size}.png">',
+            f'<link rel="icon" type="image/png" sizes="{size}x{size}" media="(prefers-color-scheme: dark)" '
+            f'href="{ASSETS}/icon-{size}-dark.png">',
+        ])
+    lines.extend([
+        f'<link rel="icon" type="image/svg+xml" sizes="any" href="{ASSETS}/favicon.svg">',
+        f'<link rel="apple-touch-icon" sizes="180x180" href="{ASSETS}/apple-touch-icon.png">',
+    ])
     og = {"site_name": FORMAL_TITLE, "type": "website", "title": title, "description": description,
           "url": DEMO_ORIGIN + route, "image": image, "image:type": "image/png",
           "image:width": "1200", "image:height": "630", "image:alt": IMAGE_DESCRIPTION}
