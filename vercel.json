@@ -1,0 +1,87 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "",
+  "buildCommand": "python3 build.py",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/diagrams",
+      "destination": "/diagrams/",
+      "permanent": true
+    },
+    {
+      "source": "/read",
+      "destination": "/read/",
+      "permanent": true
+    },
+    {
+      "source": "/diagrams/asset-pipeline-ASK_architectural-representation-atlas.html",
+      "destination": "/diagrams/",
+      "permanent": true
+    },
+    {
+      "source": "/diagrams/asset-pipeline-ASK_architectural-representation-atlas.figure.js",
+      "destination": "/diagrams/",
+      "permanent": true
+    },
+    {
+      "source": "/read/source/asset-pipeline-ASK_architectural-representation-atlas.figure.js.html",
+      "destination": "/diagrams/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/diagrams/_dsa-tokens/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/diagrams/_dsa-surface/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}
