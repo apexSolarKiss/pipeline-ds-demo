@@ -1,0 +1,93 @@
+/* The inherited ASK gradient is continuous behind the stage and the article.
+   Both fallback combinations are transparent, so their theme comes from the
+   same foundation and mark pairing as the enhanced composition. */
+.surface[data-pipeline-home] {
+  padding-block-start: 0;
+  --pipeline-stage-height: 100vh;
+  --pipeline-cover-size: min(100vw, var(--pipeline-stage-height));
+  --surface-identity-ratio: 1 / 1;
+  /* Source-pixel bounds within the 2752 px square. The wrapper spans the AP
+     content rail, but each part is placed relative to the centered square. */
+  --surface-identity-symbol-x: calc(50% + var(--pipeline-cover-size) * (360 / 2752 - .5));
+  --surface-identity-symbol-y: calc(var(--pipeline-cover-size) * 675 / 2752);
+  --surface-identity-symbol-w: calc(var(--pipeline-cover-size) * 2045 / 2752);
+  --surface-identity-symbol-h: calc(var(--pipeline-cover-size) * 1034 / 2752);
+  --surface-identity-wordmark-x: calc(50% + var(--pipeline-cover-size) * (492 / 2752 - .5));
+  --surface-identity-wordmark-y: calc(var(--pipeline-cover-size) * 1799 / 2752);
+  --surface-identity-wordmark-w: calc(var(--pipeline-cover-size) * 1767 / 2752);
+  --surface-identity-wordmark-h: calc(var(--pipeline-cover-size) * 123 / 2752);
+  --surface-identity-compact-height: 52px;
+}
+@supports (height: 100svh) {
+  .surface[data-pipeline-home] { --pipeline-stage-height: 100svh; }
+}
+.surface[data-pipeline-home] > .surface-head { display: block; }
+.pipeline-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: var(--pipeline-stage-height);
+}
+.surface[data-pipeline-home] .surface-identity,
+.surface[data-pipeline-home] .pipeline-identity-mark {
+  width: 100%;
+  height: var(--pipeline-cover-size);
+  margin: 0;
+  aspect-ratio: auto;
+}
+.pipeline-hero-cover {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--pipeline-cover-size);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+:where(.pipeline-hero-cover img) { display: block; width: 100%; height: auto; }
+.surface[data-pipeline-home][data-surface-identity="expanded"] .pipeline-hero-cover { display: none; }
+.pipeline-identity-mark > .surface-identity-symbol,
+.pipeline-identity-mark > .surface-identity-wordmark { visibility: hidden; }
+
+.pipeline-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* The original link-bearing ancestry is visible after the art stage, and is
+   still the inherited drawer's only source for the current hierarchy. */
+.surface[data-pipeline-home] .surface-breadcrumb { margin-block: var(--space-5); }
+
+.pipeline-skip {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--fg-1);
+  border-radius: var(--space-2);
+  color: var(--fg-1);
+  background: var(--bg-edge, Canvas);
+  transform: translateY(calc(-100% - var(--space-3) - 1px));
+}
+.pipeline-skip:focus { transform: none; }
+.surface[data-pipeline-home] > .surface-rule { margin-block-start: 0; }
+.pipeline-prototype-note { color: var(--fg-2); }
+:root[data-surface-nav-mode="desktop"] [data-pipeline-home] main[id],
+:root[data-surface-nav-mode="desktop"] [data-pipeline-home] main [id] {
+  scroll-margin-block-start: calc(var(--surface-nav-top-depth) + var(--space-5));
+}
+
+.surface-mark:is(.pipeline-identity-mark, :has(> .pipeline-compact-symbol)):focus-visible:not([data-surface-nav-pointer-focus]) {
+  outline: 2px solid var(--fg-1);
+  outline-offset: 4px;
+}
+
+@media print {
+  .pipeline-stage,
+  .pipeline-skip { display: none !important; }
+}

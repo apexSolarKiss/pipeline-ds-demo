@@ -1,0 +1,8 @@
+Ceci n’est pas une pipeline // identity artwork
+Andrew S Klug // ASK
+Source: Ceci-nest-pas-une-pipeline-square-sentence-case.tiff, 2752 × 2752, sRGB.
+The original ASK composition uses the luminous pipe, Orbitron Regular lettering,
+and the design-system-ASK light gradient. The prototype adapts the pipe and
+caption for both themes. It also supplies compact marks, a complete-lockup
+fallback, browser icons and a share card.
+The accompanying upstream notices describe AP and its vendored components.
