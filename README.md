@@ -1,10 +1,10 @@
 # Ceci n’est pas une pipeline
 
-A prototype identity for [asset-pipeline-ASK](https://github.com/apexSolarKiss/asset-pipeline-ASK). The public AP site supplies the architecture, documents, diagrams and examples. This repository applies the **Ceci n’est pas une pipeline** identity to that site as an independent design-system-ASK consumer.
+This repository preserves the December 2026 design prototype for **pipeline**. Visit [the live project](https://pipeline.a-s-k.studio/) or follow development in [`apexSolarKiss/pipeline`](https://github.com/apexSolarKiss/pipeline).
 
 ## Build
 
-Run `python3 build.py` from the repository root with Git, Python 3.14 on PATH, and network access to GitHub and PyPI. The build checks out the immutable revision in `build.py`, runs AP’s unmodified publisher, checks its output digest, applies the presentation and verifies the resulting mirror. Serve `dist/` at the origin root. Vercel also applies the redirects and response headers in `vercel.json`. Use `python3 build.py --source PATH` to supply a local AP checkout at the pinned revision.
+Run `python3 build.py` from the repository root with Git, Python 3.14 on PATH, and network access to GitHub and PyPI. The build checks out the immutable revision in `build.py`, runs AP’s unmodified publisher, checks its output digest, applies the presentation and verifies the resulting mirror. Serve `dist/` at the origin root. The original deployment used the redirects and response headers in `vercel.json`. Use `python3 build.py --source PATH` to supply a local AP checkout at the pinned revision.
 
 ## Presentation mapping
 
@@ -16,8 +16,8 @@ Run `python3 build.py` from the repository root with Git, Python 3.14 on PATH, a
 | Every HTML head | Per-page canonical on the AP origin, social URL on the pipeline origin, pipe icons and landscape card, formal project name with the original page-specific title, and noindex. |
 | Static public files | Copy the AP publisher output byte-for-byte. Additional files are scoped under `assets/pipeline/` and `notices/`. |
 
-## Sources and refresh
+## Sources
 
 AP source is pinned in `build.py`. Its public output contains the vendored DS surface shell, fonts, tokens and diagram runtimes. The shell CSS and JavaScript from this release have SHA-256 identities `2c9bbe388396f88198a08140758832ec09452a68addacce49f275728343559d3` and `a69b9de1d5b316ab8ee37f2670f61284dac5f84be2ba43c522bdc2e2d6f8d5e9`. AP and DS attribution is in [the upstream notice](notices/asset-pipeline-ASK/NOTICE). The web artwork derives from ASK’s sentence-case TIFF, SHA-256 `5101c2d6d61d6e691e0e712751864c33d6cd08e708747cd2fb5ca040f87f5dcd`. [Artwork provenance](notices/pipeline-artwork.txt).
 
-To refresh, confirm the deployed AP revision, advance its pin, compare its newly published tree and corresponding AP routes, and update the expected output digest. Review any changed insertion point, link mapping, or serving rule before shipping the new edition.
+To reproduce the [original release](https://github.com/apexSolarKiss/pipeline-ds-demo/tree/450f88b73fc3b7b63c37f1c6a66b76aa9252e3eb), keep the source revision and output digest in `build.py` unchanged.
